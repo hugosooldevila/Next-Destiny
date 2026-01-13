@@ -8,37 +8,37 @@
     <script type="module" src="js/main.js" defer></script>
 </head>
 <body>
-    <header>
-        <img src="" alt="LOGO" id="logo-header">
-        <div>
-            <button id="btn-search"></button>
-            <input type="text" id="txt-search">
-        </div>
-        <select name="lan" id="language">
-            <option value="EN">EN</option>
-            <option value="NO">NO</option>
-            <option value="ES">ES</option>
-        </select>
-    </header>
-    <main>
-        <section>
-            <div id="results-box-container">
-
+    <section id="main-screen">
+        <header>
+            <img src="" alt="LOGO" class="logo-header">
+            <div>
+                <button class="btn-search"></button>
+                <input type="text" class="txt-search">
             </div>
-        </section>
-        <section>
+            <select name="lan" class="language">
+                <option value="EN">EN</option>
+                <option value="NO">NO</option>
+                <option value="ES">ES</option>
+            </select>
+        </header>
+        <main>
+            <section>
+                <div id="results-box-container">
+
+                </div>
+            </section>
             <div id="cont-box-container">
                 <div id="EUROPE">
                     <img src="" alt="EU">
                     <h4>EUROPE</h4>
                 </div>
-                <div id="ASIA">
-                    <img src="" alt="AS">
-                    <h4>ASIA</h4>
-                </div>
                 <div id="AFRICA">
-                    <img src="" alt="AF">
+                    <img src="" alt="AS">
                     <h4>AFRICA</h4>
+                </div>
+                <div id="ASIA">
+                    <img src="" alt="AF">
+                    <h4>ASIA</h4>
                 </div>
                 <div id="NORTH-AMERICA">
                     <img src="" alt="NA">
@@ -53,14 +53,54 @@
                     <h4>OCEANIA</h4>
                 </div>
             </div>
-        </section>
-        <section>
+            <section>
+                <div>
+                    <h2 id="ttl-best">Mejores ultimos destinos</h2>
+                </div>
+                <div id="best-box-container">
+                </div>
+            </section>
+        </main>
+        <footer></footer>
+    </section>
+    <section id="continent-screen" class="hidden">
+        <header>
+            <img src="" alt="LOGO" class="logo-header">
             <div>
-                <h2 id="ttl-best">Mejores ultimos destinos</h2>
+                <button id="btn-search"></button>
+                <input type="text" class="txt-search">
             </div>
-            <div id="best-box-container">
+            <select name="lan" class="language">
+                <option value="EN">EN</option>
+                <option value="NO">NO</option>
+                <option value="ES">ES</option>
+            </select>
+        </header>
+        <main>
+            <h2 id="current-continent"></h2>
+            <ul id="destination-list"></ul>
+            <button id="go-to-destination">DESTINATION</button>
+            <button id="return-from-continent">RETURN</button>
+        </main>
+    </section>
+    <section id="destination-screen" class="hidden">
+        <header>
+            <img src="" alt="LOGO" class="logo-header">
+            <div>
+                <button class="btn-search"></button>
+                <input type="text" class="txt-search">
             </div>
-        </section>
-    </main>
+            <select name="lan" class="language">
+                <option value="EN">EN</option>
+                <option value="NO">NO</option>
+                <option value="ES">ES</option>
+            </select>
+        </header>
+        <main>
+            <h2 id="destination-ttl"></h2>
+            <button id="return-continent">Back to continent</button>
+        </main>
+    </section>
+    
 </body>
 </html>

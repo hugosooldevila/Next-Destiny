@@ -1,10 +1,9 @@
-import {initSearch, renderRes} from './ui.js';
-import { mockSearch } from './api.js';
+import {initUI, showScreen, renderContinent, renderDestination} from './ui.js';
+import { mockSearchContinent } from './api.js';
+/* 
 
 function onSearchHandler(value){
-    /*Limpiamos el valor*/
     let value_clean = value.trim();
-    /*Validaciones de busqueda*/
     if(value_clean.length >= 3){
         console.log(`Se ha detectado un nuevo valor: ${value}`)
         let res = mockSearch(value_clean)
@@ -20,5 +19,40 @@ function onSearchHandler(value){
         onSearchRes([])
     }
 }
+*/
+let selected_continent;
+let selected_destination;
 
-initSearch(onSearchHandler)
+function handleContinentClick(continent){
+    selected_continent = continent
+    let catalogo = mockSearchContinent(continent)
+    showScreen("continent")
+    renderContinent(selected_continent, catalogo)
+}
+
+function handleBackClick(){
+    showScreen("main")
+}
+
+function handleDestinationClick(destination){
+    selected_destination = destination
+    showScreen("destination")
+    renderDestination(selected_destination)
+    console.log(selected_destination)
+}
+
+function handleContinentReturn(){
+    showScreen("continent")
+}
+
+initUI({
+    onContinentClick: handleContinentClick,
+    onReturnClick: handleBackClick,
+    onDestinationClick: handleDestinationClick,
+    onContinentReturnClick: handleContinentReturn
+})
+
+/*initSearch(onSearchHandler)*/
+
+
+showScreen("main")
