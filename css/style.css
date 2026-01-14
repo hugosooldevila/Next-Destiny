@@ -1,3 +1,184 @@
 .hidden{
     display: none;
 }
+
+*{
+    margin: 0;
+    overflow-x: hidden;
+}
+
+
+/*MAIN-SCREEN*/
+
+/*HEADER*/
+
+.regular-header{
+    width: 100%;
+    height: 100px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.logo-header {
+    margin: 15px 15px;
+    width: 30px;
+}
+
+#search-box-container{
+    margin: 15px 15px;
+    width: 60vw;
+    height: 30px;
+    border: 0.5px black solid;
+    border-radius: 5%;
+    color: black;
+}
+
+#btn-search{
+    height: 100%;
+    width: 10%;
+    background-color: gray;
+}
+
+#btn-search:hover{
+    background-color: rgb(92, 92, 92);
+    cursor: pointer;
+}
+
+#txt-search{
+    height: 100%;
+    width: 80%;
+}
+
+#txt-search:hover{
+    cursor: text;
+    border: none;
+}
+
+.language{
+    margin: 15px 15px;
+    width: 40px;
+    margin-left: 0px;
+}
+
+.language:hover{
+    cursor: pointer;
+}
+
+/*MAIN*/
+
+#cont-box-container{
+    height: 450px;
+    width: 100%;
+    padding: 20px 20px;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 30px;
+}
+
+.continent{
+    border: 1px black solid;
+}
+
+.continent:hover{
+    transform: scale(1.025);
+    background-color: rgba(50, 50, 50, 0.173);
+    cursor: pointer;
+}
+
+#best-destinations{
+    display: flex;
+    flex-direction: column;
+}
+
+#ttl-best{
+    width: 100%;
+    height: 40px;
+    text-align: center;
+}
+
+#best-box-container{
+    width: 100%;
+    height: 500px;
+}
+
+/*FOOTER*/
+.footer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    background-color: black;
+    color: white;
+}
+
+.footer div{
+    margin: 10px 10px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer div img{
+    width: 50px;
+}
+
+
+/*CONTINENT-SCREEN*/
+
+/*HEADER*/
+
+#continent-ttl{
+    margin: 0px 15px;
+    margin-left: 70px;
+    width: 60vw;
+    height: 30px;
+    color: black;
+    text-align: center;
+}
+
+#return-from-continent{
+    margin: 5px 15px;
+}
+
+/*MAIN*/
+
+#destination-list{
+    height: 1200px;
+}
+
+.destination-opt:hover{
+    color: grey;
+    cursor: pointer;
+}
+
+/*DESTINATION-SCREEN*/
+
+/*MAIN*/
+
+#destinations-box-container{
+    width: 100%;
+    padding: 20px 20px;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 200px;
+    gap: 30px;
+}
+
+.destination-opt{
+    border: 1px black solid;
+}
+
+.destination-opt:hover{
+    transform: scale(1.025);
+    background-color: rgba(50, 50, 50, 0.173);
+    cursor: pointer;
+}

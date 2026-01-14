@@ -9,11 +9,11 @@
 </head>
 <body>
     <section id="main-screen">
-        <header>
+        <header class="regular-header">
             <img src="" alt="LOGO" class="logo-header">
-            <div>
-                <button class="btn-search"></button>
-                <input type="text" class="txt-search">
+            <div id="search-box-container">
+                <button id="btn-search"></button>
+                <input type="text" id="txt-search" placeholder="Look for your dreamed destination...">
             </div>
             <select name="lan" class="language">
                 <option value="EN">EN</option>
@@ -22,54 +22,62 @@
             </select>
         </header>
         <main>
-            <section>
-                <div id="results-box-container">
-
-                </div>
-            </section>
             <div id="cont-box-container">
-                <div id="EUROPE">
+                <div id="EUROPE" class="continent">
                     <img src="" alt="EU">
                     <h4>EUROPE</h4>
                 </div>
-                <div id="AFRICA">
+                <div id="AFRICA" class="continent">
                     <img src="" alt="AS">
                     <h4>AFRICA</h4>
                 </div>
-                <div id="ASIA">
+                <div id="ASIA" class="continent">
                     <img src="" alt="AF">
                     <h4>ASIA</h4>
                 </div>
-                <div id="NORTH-AMERICA">
+                <div id="NORTH-AMERICA" class="continent">
                     <img src="" alt="NA">
                     <h4>NORTH-AMERICA</h4>
                 </div>
-                <div id="SOUTH-AMERICA">
+                <div id="SOUTH-AMERICA" class="continent">
                     <img src="" alt="SA">
                     <h4>SOUTH-AMERICA</h4>
                 </div>
-                <div id="OCEANIA">
+                <div id="OCEANIA" class="continent">
                     <img src="" alt="OC">
                     <h4>OCEANIA</h4>
                 </div>
             </div>
-            <section>
+            <section id="best-destinations">
                 <div>
-                    <h2 id="ttl-best">Mejores ultimos destinos</h2>
+                    <h2 id="ttl-best">MEJORES DESTINOS</h2>
                 </div>
                 <div id="best-box-container">
                 </div>
             </section>
         </main>
-        <footer></footer>
+        <footer class="footer">
+            <div>
+                <img src="images/RRSS/insta.png" alt="INSTAGRAM">
+                <h4>@hugosooldevila_</h4>
+            </div>
+            <div>
+                <img src="images/RRSS/link.png" alt="LINKEDIN">
+                <h4>Hugo Soldevila</h4>
+            </div>
+            <div>
+                <img src="images/RRSS/gmail.png" alt="GMAIL">
+                <h4>hugosoldevilawork@gmail.com</h4>
+            </div>
+        </footer>
     </section>
     <section id="continent-screen" class="hidden">
-        <header>
+        <header class="regular-header">
             <img src="" alt="LOGO" class="logo-header">
             <div>
-                <button id="btn-search"></button>
-                <input type="text" class="txt-search">
+                <h2 id="continent-ttl"></h2>
             </div>
+            <button id="return-from-continent"><-</button>
             <select name="lan" class="language">
                 <option value="EN">EN</option>
                 <option value="NO">NO</option>
@@ -77,19 +85,32 @@
             </select>
         </header>
         <main>
-            <h2 id="current-continent"></h2>
-            <ul id="destination-list"></ul>
-            <button id="go-to-destination">DESTINATION</button>
-            <button id="return-from-continent">RETURN</button>
+            <div id="destinations-box-container">
+
+            </div>
         </main>
+        <footer class="footer">
+            <div>
+                <img src="images/RRSS/insta.png" alt="INSTAGRAM">
+                <h4>@hugosooldevila_</h4>
+            </div>
+            <div>
+                <img src="images/RRSS/link.png" alt="LINKEDIN">
+                <h4>Hugo Soldevila</h4>
+            </div>
+            <div>
+                <img src="images/RRSS/gmail.png" alt="GMAIL">
+                <h4>hugosoldevilawork@gmail.com</h4>
+            </div>
+        </footer>
     </section>
     <section id="destination-screen" class="hidden">
-        <header>
+        <header class="regular-header">
             <img src="" alt="LOGO" class="logo-header">
             <div>
-                <button class="btn-search"></button>
-                <input type="text" class="txt-search">
+                <h2 id="destination-ttl"></h2>
             </div>
+            <button id="return-from-destination"><-</button>
             <select name="lan" class="language">
                 <option value="EN">EN</option>
                 <option value="NO">NO</option>
@@ -97,9 +118,22 @@
             </select>
         </header>
         <main>
-            <h2 id="destination-ttl"></h2>
-            <button id="return-continent">Back to continent</button>
+            <div id="destination-container"></div>
         </main>
+        <footer class="footer">
+            <div>
+                <img src="images/RRSS/insta.png" alt="INSTAGRAM">
+                <h4>@hugosooldevila_</h4>
+            </div>
+            <div>
+                <img src="images/RRSS/link.png" alt="LINKEDIN">
+                <h4>Hugo Soldevila</h4>
+            </div>
+            <div>
+                <img src="images/RRSS/gmail.png" alt="GMAIL">
+                <h4>hugosoldevilawork@gmail.com</h4>
+            </div>
+        </footer>
     </section>
     
 </body>
