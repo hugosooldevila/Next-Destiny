@@ -23,6 +23,24 @@ const destination_container = document.getElementById("destinations-box-containe
 const destination_screen = document.getElementById("destination-screen");
 const btn_back_continent = document.getElementById("return-from-destination");
 const destination_ttl = document.getElementById("destination-ttl");
+const destination_hero = document.getElementById("destination-hero");
+const destination_hero_img = document.getElementById("destination-hero-img");
+const destination_hero_city = document.getElementById("destination-hero-city");
+const destination_hero_continent = document.getElementById("destination-hero-continent");
+const destination_btn_fav = document.getElementById("destination-btn-fav");
+const destination_descrpition = document.getElementById("destination-description");
+const description_ttl = document.getElementById("description-ttl")
+const description_body = document.getElementById("description-body");
+const feature_lifecosts = document.getElementById("feature-lifecosts");
+const feature_payment = document.getElementById("feature-payment");
+const feature_rent = document.getElementById("feature-rent");
+const feature_weather = document.getElementById("feature-weather");
+const feature_language = document.getElementById("feature-language");
+const feature_population = document.getElementById("feature-population");
+const feature_security = document.getElementById("feature-security");
+const feature_taxes = document.getElementById("feature-taxes");
+const feature_holidays = document.getElementById("feature-holidays");
+
 
 /*Creamos las funciones para avisar a main de lo que ocurre*/
 /*
@@ -66,7 +84,9 @@ export function renderContinent(selected_continent, catalogo){
         dest_box_container.classList.add("destination-opt")
         dest_box_container.dataset.name = destination.name;
         let dest_img = document.createElement("img")
-        let dest_name = document.createElement("h4")
+        dest_img.classList.add("city-img");
+        let dest_name = document.createElement("h4");
+        dest_name.classList.add("city-ttl")
         dest_name.textContent = destination.name
         dest_box_container.appendChild(dest_img)
         dest_box_container.appendChild(dest_name)
@@ -74,8 +94,22 @@ export function renderContinent(selected_continent, catalogo){
     });
 }
 
-export function renderDestination(selected_destination){
-    destination_ttl.textContent = selected_destination
+export function renderDestination(selected_destination, destination_data){
+    destination_ttl.textContent = selected_destination;
+    let catalogo = destination_data[0]
+    destination_hero_continent.textContent = `${catalogo.continent} - ${catalogo.country}`;
+    destination_hero_city.textContent = catalogo.name
+    description_ttl.textContent = catalogo.description.title;
+    description_body.textContent = catalogo.description.body;
+    feature_lifecosts.textContent = catalogo.features.lifeCosts;
+    feature_payment.textContent = catalogo.features.income;
+    feature_rent.textContent = catalogo.features.rent;
+    feature_weather.textContent = catalogo.features.weather;
+    feature_language.textContent = catalogo.features.language;
+    feature_population.textContent = catalogo.features.population;
+    feature_security.textContent = catalogo.features.security;
+    feature_taxes.textContent = catalogo.features.taxes;
+    feature_holidays.textContent = catalogo.features.holidays;
 }
 
 export function initUI({onContinentClick, onReturnClick, onDestinationClick, onContinentReturnClick}){

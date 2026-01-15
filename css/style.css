@@ -31,7 +31,7 @@
     width: 60vw;
     height: 30px;
     border: 0.5px black solid;
-    border-radius: 5%;
+    border-radius: 10px;
     color: black;
 }
 
@@ -68,9 +68,16 @@
 
 /*MAIN*/
 
+#main-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
 #cont-box-container{
     height: 450px;
-    width: 100%;
+    width: 90%;
     padding: 20px 20px;
     display: grid;
     align-content: center;
@@ -82,6 +89,28 @@
 
 .continent{
     border: 1px black solid;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+.continent-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    grid-column: 1/2;
+    grid-row: 1/2;
+    z-index: -2;
+}
+
+.continent-ttl{
+    align-self: center;
+    justify-self: center;
+    grid-column: 1/2;
+    grid-row: 1/2;
+    font-size: 30px;
+    color: white;
 }
 
 .continent:hover{
@@ -149,21 +178,15 @@
 
 /*MAIN*/
 
-#destination-list{
-    height: 1200px;
+#continent-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
-
-.destination-opt:hover{
-    color: grey;
-    cursor: pointer;
-}
-
-/*DESTINATION-SCREEN*/
-
-/*MAIN*/
 
 #destinations-box-container{
-    width: 100%;
+    width: 90%;
     padding: 20px 20px;
     display: grid;
     align-content: center;
@@ -175,10 +198,174 @@
 
 .destination-opt{
     border: 1px black solid;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+.city-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    grid-column: 1/2;
+    grid-row: 1/2;
+    z-index: -2;
+}
+
+.city-ttl{
+    align-self: center;
+    justify-self: center;
+    grid-column: 1/2;
+    grid-row: 1/2;
+    font-size: 30px;
+    color: white;
 }
 
 .destination-opt:hover{
     transform: scale(1.025);
     background-color: rgba(50, 50, 50, 0.173);
     cursor: pointer;
+}
+
+/*DESTINATION-SCREEN*/
+
+/*MAIN*/
+
+/*HERO*/
+
+#destination-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#destination-hero{
+    width: 90%;
+    height: 300px;
+    border: 0.3px black solid;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 6fr 3fr 1fr;
+    grid-template-rows: 2fr 3fr 3fr;
+    padding: 10px 10px;
+}
+
+#destination-hero-img{
+    grid-column: 1/4;
+    grid-row: 1/4;
+    z-index: -4;
+}
+
+#destination-hero-continent{
+    grid-column: 1/2;
+    grid-row: 1/2;
+    padding: 5px 5px;
+    font-size: 25px;
+}
+
+#destination-hero-city{
+    grid-column: 1/2;
+    grid-row: 2/3;
+    justify-self: center;
+    align-self: center;
+    font-size: 45px;
+}
+
+#destination-btn-fav{
+    grid-column: 3/4;
+    grid-row: 1/2;
+    width: 30px;
+    justify-self: end;
+}
+
+/*DESCRIPCION*/
+
+
+#destination-description{
+    width: 90%;
+    display: grid;
+    grid-template-columns: 4fr 2fr ;
+    grid-template-rows: 2fr 5fr;
+    padding: 40px 10px;
+    border-radius: 10px;
+    background: #000000;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 29%, rgba(79, 79, 79, 1) 85%, rgba(74, 74, 74, 1) 87%, rgba(0, 0, 0, 1) 100%);
+    z-index: -3;
+    color: white;
+}
+
+#description-img{
+    grid-column: 2/3;
+    grid-row: 1/3;
+    justify-self: center;
+    z-index: -2;
+    height: 300px;
+    align-self: center;
+}
+
+#description-ttl{
+    grid-column: 1/2;
+    grid-row: 1/2;
+    padding: 5px 5px;
+    justify-self: center;
+    align-self: end;
+    font-size: 30px;
+}
+
+#description-body{
+    grid-column: 1/2;
+    grid-row: 2/3;
+    justify-self: center;
+    align-self: center;
+    text-align: center;
+    padding: 20px 120px;
+    font-size: 15px;
+}
+
+/*FEATURES*/
+
+#destination-features-container{
+    width: 90%;
+    padding: 40px 20px;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 200px;
+    gap: 30px;
+}
+
+.feature{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 2fr 1fr;
+    border: 0.2px black solid;
+    border-radius: 10px;
+}
+
+.feature-img{
+    grid-column: 1/2;
+    grid-row: 1/4;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    object-fit: cover;
+}
+
+.feature-ttl{
+    grid-column: 1/2;
+    grid-row: 1/2;
+    padding: 5px 5px;
+    color: white;
+}
+
+.feature-data{
+    grid-column: 1/2;
+    grid-row: 2/3;
+    text-align: center;
+    align-self: center;
+    color: white;
+    font-size: 2em;
 }

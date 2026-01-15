@@ -1,5 +1,5 @@
 import {initUI, showScreen, renderContinent, renderDestination} from './ui.js';
-import { mockSearchContinent } from './api.js';
+import { mockSearchContinent, mockSearchDestination } from './api.js';
 /* 
 
 function onSearchHandler(value){
@@ -36,9 +36,9 @@ function handleBackClick(){
 
 function handleDestinationClick(destination){
     selected_destination = destination
+    let catalogo = mockSearchDestination(destination)
     showScreen("destination")
-    renderDestination(selected_destination)
-    console.log(selected_destination)
+    renderDestination(selected_destination, catalogo)
 }
 
 function handleContinentReturn(){
