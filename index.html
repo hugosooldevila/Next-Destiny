@@ -10,7 +10,7 @@
 <body>
     <section id="main-screen">
         <header class="regular-header">
-            <img src="" alt="LOGO" class="logo-header">
+            <img src="images/LOGO/logo_light.png" alt="LOGO" class="logo-header">
             <div id="search-box-container">
                 <button id="btn-search"></button>
                 <input type="text" id="txt-search" placeholder="Look for your dreamed destination...">
@@ -50,7 +50,7 @@
             </div>
             <section id="best-destinations">
                 <div>
-                    <h2 id="ttl-best">MEJORES DESTINOS</h2>
+                    <h2 id="ttl-best">TUS FAVORITOS</h2>
                 </div>
                 <div id="best-box-container">
                 </div>
@@ -73,12 +73,12 @@
     </section>
     <section id="continent-screen" class="hidden">
         <header class="regular-header">
-            <img src="" alt="LOGO" class="logo-header">
-            <div>
+            <img src="images/LOGO/logo_light.png" alt="LOGO" class="logo-header">
+            <img src="images/BG-CONTINENTS/goback-button.png" alt="" id="return-from-continent" class="return-button">
+            <div class="ttl-container">
                 <h2 id="continent-ttl"></h2>
             </div>
-            <button id="return-from-continent"><-</button>
-            <select name="lan" class="language">
+            <select name="lan" class="language select">
                 <option value="EN">EN</option>
                 <option value="NO">NO</option>
                 <option value="ES">ES</option>
@@ -106,12 +106,12 @@
     </section>
     <section id="destination-screen" class="hidden">
         <header class="regular-header">
-            <img src="" alt="LOGO" class="logo-header">
-            <div>
+            <img src="images/LOGO/logo_light.png" alt="LOGO" class="logo-header">
+            <img src="images/BG-CONTINENTS/goback-button.png" alt="" id="return-from-destination" class="return-button">
+            <div class="ttl-container">
                 <h2 id="destination-ttl"></h2>
             </div>
-            <button id="return-from-destination"><-</button>
-            <select name="lan" class="language">
+            <select name="lan" class="language select">
                 <option value="EN">EN</option>
                 <option value="NO">NO</option>
                 <option value="ES">ES</option>
@@ -122,7 +122,8 @@
                 <img id="destination-hero-img" src="" alt="">
                 <h4 id="destination-hero-city"></h4>
                 <h3 id="destination-hero-continent"></h3>
-                <img id="destination-btn-fav" src="images/DESTINATION/btn_fav.png" alt="">
+                <img id="destination-btn-fav" src="images/DESTINATION/btn_fav.png" alt="" >
+                <img id="destination-btn-fav-clicked" src="images/DESTINATION/btn_fav_clicked.png" alt="" class="hide">
             </div>
             <div id="destination-description">
                 <img id="description-img" src="images/DESTINATION/description-img.png" alt="">

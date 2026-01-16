@@ -1,4 +1,4 @@
-import {initUI, showScreen, renderContinent, renderDestination} from './ui.js';
+import {initUI, showScreen, renderContinent, renderDestination, renderFavorites, renderRemoveFavorites} from './ui.js';
 import { mockSearchContinent, mockSearchDestination } from './api.js';
 /* 
 
@@ -45,11 +45,22 @@ function handleContinentReturn(){
     showScreen("continent")
 }
 
+function handleFavoritesClick(data_to_add){
+    let catalogo = mockSearchDestination(data_to_add);
+    renderFavorites(catalogo);
+}
+
+function handleFavoritesRemoveClick(data_to_remove){
+    renderRemoveFavorites(data_to_remove);
+}
+
 initUI({
     onContinentClick: handleContinentClick,
     onReturnClick: handleBackClick,
     onDestinationClick: handleDestinationClick,
-    onContinentReturnClick: handleContinentReturn
+    onContinentReturnClick: handleContinentReturn,
+    onFavoritesClick: handleFavoritesClick,
+    onFavoritesRemoveClick: handleFavoritesRemoveClick
 })
 
 /*initSearch(onSearchHandler)*/
