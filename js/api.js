@@ -180,9 +180,22 @@ export function mockSearchContinent(value){
 export function mockSearchDestination(value){
     let res=[];
     destinations.forEach(dest => {
-        if(value==dest.name){
+        if(value==dest.name || value==dest.id){
             res.push(dest)
         }
     });
     return res
+}
+
+export function mockTextSearch(value){
+  let res = [];
+  destinations.forEach((busqueda) => {
+    let nameBusqueda = busqueda.name
+    let nameBusqueda_clean = nameBusqueda.trim().toLowerCase()
+    if(nameBusqueda_clean.startsWith(value)){
+      res.push(nameBusqueda);
+    }
+    console.log(nameBusqueda)
+  });
+  return res
 }

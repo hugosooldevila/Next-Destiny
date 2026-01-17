@@ -1,5 +1,7 @@
 /*Creamos todas las variables*/
 
+import { mockSearchDestination } from "./api.js";
+
 /*Header*/
 const logo = document.getElementsByClassName("logo-header");
 const btn_search = document.getElementById("btn-search");
@@ -8,6 +10,8 @@ const slc_lang = document.getElementsByClassName("language");
 
 /*Main Screen*/
 const main_screen = document.getElementById("main-screen");
+const results_box = document.getElementById("results-box");
+const results_list = document.getElementById("results-list");
 const europe_opt = document.getElementById("EUROPE");
 const africa_opt = document.getElementById("AFRICA");
 const asia_opt = document.getElementById("ASIA");
@@ -15,8 +19,6 @@ const north_america_opt = document.getElementById("NORTH-AMERICA");
 const south_america_opt = document.getElementById("SOUTH-AMERICA");
 const oceania_opt = document.getElementById("OCEANIA");
 const best_box_container = document.getElementById("best-box-container");
-const favorite_btn_fav_clicked = document.getElementById("favorite-btn-fav-clicked");
-/*Continent Screen*/
 const continent_screen = document.getElementById("continent-screen");
 const continent_ttl = document.getElementById("continent-ttl")
 const btn_back_main = document.getElementById("return-from-continent");
@@ -46,21 +48,28 @@ const feature_holidays = document.getElementById("feature-holidays");
 
 
 /*Creamos las funciones para avisar a main de lo que ocurre*/
-/*
+
 export function renderRes(respuesta){
-    let respuesta;
-    respuesta.forEach(res => {
-        respuesta.push(res)
-    });
+    if(respuesta.length == 0){
+        results_box.classList.add("hide")
+    }
+    else{
+        results_box.classList.remove("hide")
+        results_list.innerHTML = "";
+        respuesta.forEach(opcion => {
+            let opcion_lista = document.createElement("LI");
+            opcion_lista.textContent = opcion;
+            opcion_lista.dataset.name = opcion;
+            results_list.appendChild(opcion_lista)
+        });
+    }
 }
 
-export function initSearch(onSearchHandler){
+export function initSearch(handleSearch){
     txt_search.addEventListener("input", (ev)=>{
-        onSearchHandler(ev.target.value)
+        handleSearch(ev.target.value)
     })
 }
-*/
-
 
 export function showScreen(newScreen){
     main_screen.classList.add("hidden");
@@ -115,51 +124,62 @@ export function renderDestination(selected_destination, destination_data){
     feature_holidays.textContent = catalogo.features.holidays;
 }
 
-export function renderFavorites(destino_to_add){
+function updateFavorites(favorites_list){
+    best_box_container.innerHTML="";
 
-    if (destination_btn_fav.classList.contains("hide")){
-        destination_btn_fav.classList.remove("hide");
-        destination_btn_fav_clicked.classList.add("hide");
-        best_box_container.forEach(destination => {
-            if (destination.id == destino_to_add){
-                best_box_container.remove(destination)
-            }
-        });
-    }
-
-    if (destination_btn_fav_clicked.classList.contains("hide")){
-        destination_btn_fav.classList.add("hide");
-        destination_btn_fav_clicked.classList.remove("hide");
+    favorites_list.forEach(favoriteId => {
+        let favorite = mockSearchDestination(favoriteId)
+        favorite = favorite[0]
         let favorite_dest_container = document.createElement("div")
         favorite_dest_container.classList.add("favorite-dest-container")
-        favorite_dest_container.id = destino_to_add;
+        favorite_dest_container.id = favorite.name;
+        favorite_dest_container.dataset.id = favorite.id;
+        favorite_dest_container.dataset.name = favorite.name;
         let favorite_img = document.createElement("img");
         favorite_img.classList.add("favorite-img");
         let favorite_city = document.createElement("h4");
         favorite_city.classList.add("favorite-city");
-        favorite_city.textContent = destino_to_add.name;
+        favorite_city.textContent = favorite.name;
         let favorite_continent = document.createElement("h3");
-        favorite_continent.classList.add("favorite_continent");
-        favorite_continent.textContent = `${destino_to_add.continent} - ${destino_to_add.country}`;
+        favorite_continent.classList.add("favorite-continent");
+        favorite_continent.textContent = `${favorite.continent} - ${favorite.country}`;
 
         let favorite_btn_fav_clicked = document.createElement("img");
         favorite_btn_fav_clicked.classList.add("favorite-btn-fav-clicked");
+        favorite_btn_fav_clicked.src = "images/DESTINATION/btn_fav_clicked.png"
         favorite_dest_container.append(favorite_img, favorite_city, favorite_continent, favorite_btn_fav_clicked);
         best_box_container.appendChild(favorite_dest_container);
-    }
-}
-
-export function renderRemoveFavorites(data_to_remove){
-    destination_btn_fav.classList.remove("fav");
-    destination_btn_fav_clicked.classList.add("fav");
-    best_box_container.forEach(destination => {
-        if (destination.id == data_to_remove){
-            best_box_container.remove(destination)
-        }
     });
 }
 
-export function initUI({onContinentClick, onReturnClick, onDestinationClick, onContinentReturnClick, onFavoritesClick, onFavoritesRemoveClick}){
+const favorites_list = [];
+
+export function renderFavorites(destino_to_add){
+
+    let index = favorites_list.indexOf(destino_to_add)
+
+    if(index == -1){
+        favorites_list.push(destino_to_add);
+        destination_btn_fav.classList.toggle("hide")
+        destination_btn_fav_clicked.classList.toggle("hide")
+    }else{
+        favorites_list.splice(index, 1);
+        destination_btn_fav.classList.toggle("hide")
+        destination_btn_fav_clicked.classList.toggle("hide")
+    }
+    updateFavorites(favorites_list)
+}
+
+export function renderRemoveFavorites(data_to_remove){
+}
+
+export function initUI({onOptionClick, onContinentClick, onReturnClick, onDestinationClick, onContinentReturnClick, onFavoritesClick, onFavoritesRemoveClick, onFavoritesCardClick}){
+    results_list.addEventListener("click", (ev) => {
+        const li = ev.target.closest("li");
+        if (!li) return;
+        onOptionClick(li.dataset.name);
+    });
+
     europe_opt.addEventListener("click", ()=>{
         onContinentClick("EUROPE")
     })
@@ -190,21 +210,28 @@ export function initUI({onContinentClick, onReturnClick, onDestinationClick, onC
         onContinentReturnClick()
     })
     destination_btn_fav.addEventListener("click", ()=>{
-        let data = destination_hero.find("#destination-hero-city");
+        let data = destination_hero_city;
         if (!data){
             console.log("no se a encontrado el archivo")
         }
         onFavoritesClick(data.textContent);
     })
     destination_btn_fav_clicked.addEventListener("click", ()=>{
-        let data = destination_hero.find("#destination-hero-city");
+        let data = destination_hero_city;
         if (!data){
             console.log("no se a encontrado el archivo")
         }
         onFavoritesClick(data.textContent);
     })
-    favorite_btn_fav_clicked.addEventListener("click", (ev)=>{
-        let data = ev.target.closest(".favorite-dest-container");
-        onFavoritesRemoveClick(data.id);
-    })
+    best_box_container.addEventListener("click", (ev) => {
+        const card = ev.target.closest(".favorite-dest-container");
+        if (!card) return;
+
+        if (ev.target.classList.contains("favorite-btn-fav-clicked")) {
+            onFavoritesClick(card.dataset.name); 
+            return;
+        }
+
+        onFavoritesCardClick(card.dataset.name);
+    });
 }

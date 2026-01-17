@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>nextDestiny</title>
+    <script src="https://kit.fontawesome.com/42c51d3976.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/main.js" defer></script>
 </head>
@@ -12,8 +13,13 @@
         <header class="regular-header">
             <img src="images/LOGO/logo_light.png" alt="LOGO" class="logo-header">
             <div id="search-box-container">
-                <button id="btn-search"></button>
-                <input type="text" id="txt-search" placeholder="Look for your dreamed destination...">
+                <div id="row">
+                    <input type="text" id="txt-search" placeholder="Look for your dreamed destination...">
+                </div>
+                <div id="results-box" class="hide">
+                    <ul id="results-list">
+                    </ul>
+                </div>
             </div>
             <select name="lan" class="language">
                 <option value="EN">EN</option>
@@ -48,13 +54,13 @@
                     <h4 class="continent-ttl">OCEANIA</h4>
                 </div>
             </div>
-            <section id="best-destinations">
+            <div id="best-destinations">
                 <div>
                     <h2 id="ttl-best">TUS FAVORITOS</h2>
                 </div>
                 <div id="best-box-container">
                 </div>
-            </section>
+            </div>
         </main>
         <footer class="footer">
             <div>
