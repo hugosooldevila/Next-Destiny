@@ -90,6 +90,7 @@ export function showScreen(newScreen){
 export function renderContinent(selected_continent, catalogo){
     destination_container.innerHTML=""
     continent_ttl.textContent = selected_continent;
+    console.log(catalogo)
     catalogo.forEach(destination => {
         let dest_box_container = document.createElement("div")
         dest_box_container.id = destination.name
@@ -106,9 +107,23 @@ export function renderContinent(selected_continent, catalogo){
     });
 }
 
-export function renderDestination(selected_destination, destination_data){
+function verificationFav(destino){
+    let index = favorites_list.indexOf(destino)
+
+    if(index == -1){
+        destination_btn_fav.classList.remove("hide")
+        destination_btn_fav_clicked.classList.add("hide")
+    }else{
+        destination_btn_fav.classList.add("hide")
+        destination_btn_fav_clicked.classList.remove("hide")
+    }
+}
+
+export function renderDestination(selected_destination, destination_data, destination_id){
+    verificationFav(destination_id)
     destination_ttl.textContent = selected_destination;
-    let catalogo = destination_data[0]
+    let catalogo = destination_data[0];
+    destination_ttl.dataset.id = catalogo.continent;
     destination_hero_continent.textContent = `${catalogo.continent} - ${catalogo.country}`;
     destination_hero_city.textContent = catalogo.name
     description_ttl.textContent = catalogo.description.title;
@@ -160,18 +175,16 @@ export function renderFavorites(destino_to_add){
 
     if(index == -1){
         favorites_list.push(destino_to_add);
-        destination_btn_fav.classList.toggle("hide")
-        destination_btn_fav_clicked.classList.toggle("hide")
+        destination_btn_fav.classList.add("hide")
+        destination_btn_fav_clicked.classList.remove("hide")
     }else{
         favorites_list.splice(index, 1);
-        destination_btn_fav.classList.toggle("hide")
-        destination_btn_fav_clicked.classList.toggle("hide")
+        destination_btn_fav.classList.remove("hide")
+        destination_btn_fav_clicked.classList.add("hide")
     }
     updateFavorites(favorites_list)
 }
 
-export function renderRemoveFavorites(data_to_remove){
-}
 
 export function initUI({onOptionClick, onContinentClick, onReturnClick, onDestinationClick, onContinentReturnClick, onFavoritesClick, onFavoritesRemoveClick, onFavoritesCardClick}){
     results_list.addEventListener("click", (ev) => {
@@ -207,7 +220,8 @@ export function initUI({onOptionClick, onContinentClick, onReturnClick, onDestin
         onDestinationClick(card.dataset.name);
     });
     btn_back_continent.addEventListener("click", ()=>{
-        onContinentReturnClick()
+        let data = destination_ttl
+        onContinentReturnClick(data.dataset.id)
     })
     destination_btn_fav.addEventListener("click", ()=>{
         let data = destination_hero_city;
