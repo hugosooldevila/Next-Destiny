@@ -378,7 +378,9 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
-    font-size: 30px;
+    font-size: 25px;
+    text-align: center;
+    background-color: #000000a8;
 }
 
 .city-img{
@@ -393,13 +395,15 @@
 .city-ttl{
     align-self: center;
     justify-self: center;
+    width: 100%;
+    padding: 5px 5px;
     grid-column: 1/2;
     grid-row: 1/2;
+    background-color: #00000081;
 }
 
 .destination-opt:hover{
     transform: scale(1.025);
-    background-color: rgba(50, 50, 50, 0.173);
     cursor: pointer;
 }
 
@@ -448,25 +452,27 @@
 
 #destination-hero{
     width: 90%;
-    height: 300px;
+    height: 350px;
     border: 0.3px black solid;
     border-radius: 10px;
     display: grid;
     grid-template-columns: 6fr 3fr 1fr;
     grid-template-rows: 2fr 3fr 3fr;
-    padding: 10px 10px;
+    background-color: #0000008e;
 }
 
 #destination-hero-img{
     grid-column: 1/4;
     grid-row: 1/4;
     z-index: -4;
+    width: 100%;
+    height: 100%;
 }
 
 #destination-hero-continent{
     grid-column: 1/2;
     grid-row: 1/2;
-    padding: 5px 5px;
+    padding: 15px 15px;
     font-size: 25px;
 }
 

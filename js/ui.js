@@ -93,14 +93,17 @@ export function renderContinent(selected_continent, catalogo){
     console.log(catalogo)
     catalogo.forEach(destination => {
         let dest_box_container = document.createElement("div")
-        dest_box_container.id = destination.name
+        dest_box_container.id = destination.cityName;
         dest_box_container.classList.add("destination-opt")
-        dest_box_container.dataset.name = destination.name;
+        dest_box_container.dataset.id = selected_continent;
+        dest_box_container.dataset.class = destination.country;
+        dest_box_container.dataset.name = destination.cityName; /*Madrid*/
         let dest_img = document.createElement("img")
         dest_img.classList.add("city-img");
+        dest_img.src = destination.flag;
         let dest_name = document.createElement("h4");
         dest_name.classList.add("city-ttl")
-        dest_name.textContent = destination.name
+        dest_name.textContent = destination.cityName;
         dest_box_container.appendChild(dest_img)
         dest_box_container.appendChild(dest_name)
         destination_container.appendChild(dest_box_container)
@@ -119,13 +122,12 @@ function verificationFav(destino){
     }
 }
 
-export function renderDestination(selected_destination, destination_data, destination_id){
+export function renderDestination(selected_destination, catalogo, destination_id){
     verificationFav(destination_id)
     destination_ttl.textContent = selected_destination;
-    let catalogo = destination_data[0];
     destination_ttl.dataset.id = catalogo.continent;
-    destination_hero_continent.textContent = `${catalogo.continent} - ${catalogo.country}`;
-    destination_hero_city.textContent = catalogo.name
+    destination_hero_continent.textContent = `${catalogo.continent.toUpperCase()} - ${catalogo.country.toUpperCase()}`;
+    destination_hero_city.textContent = catalogo.cityName
     description_ttl.textContent = catalogo.description.title;
     description_body.textContent = catalogo.description.body;
     feature_lifecosts.textContent = catalogo.features.lifeCosts;
@@ -136,7 +138,7 @@ export function renderDestination(selected_destination, destination_data, destin
     feature_population.textContent = catalogo.features.population;
     feature_security.textContent = catalogo.features.security;
     feature_taxes.textContent = catalogo.features.taxes;
-    feature_holidays.textContent = catalogo.features.holidays;
+    feature_holidays.textContent = catalogo.features.divisa;
 }
 
 function updateFavorites(favorites_list){
@@ -203,10 +205,10 @@ export function initUI({onOptionClick, onContinentClick, onReturnClick, onDestin
         onContinentClick("ASIA")
     })
     north_america_opt.addEventListener("click", ()=>{
-        onContinentClick("NORTH-AMERICA")
+        onContinentClick("AMERICA")
     })
     south_america_opt.addEventListener("click", ()=>{
-        onContinentClick("SOUTH-AMERICA")
+        onContinentClick("AMERICA")
     })
     oceania_opt.addEventListener("click", ()=>{
         onContinentClick("OCEANIA")
@@ -217,7 +219,7 @@ export function initUI({onOptionClick, onContinentClick, onReturnClick, onDestin
     destination_container.addEventListener("click", (ev) => {
         const card = ev.target.closest(".destination-opt");
         if (!card) return;
-        onDestinationClick(card.dataset.name);
+        onDestinationClick(card.dataset.name, card.dataset.id, card.dataset.class);
     });
     btn_back_continent.addEventListener("click", ()=>{
         let data = destination_ttl

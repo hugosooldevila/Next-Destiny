@@ -1,5 +1,5 @@
 import {initUI, initSearch, showScreen, renderRes, renderContinent, renderDestination, renderFavorites} from './ui.js';
-import { mockSearchContinent, mockSearchDestination, mockTextSearch } from './api.js';
+import { createContinentData, createDestinationData, mockSearchContinent, mockSearchDestination, mockTextSearch } from './api.js';
 
 
 function handleSearch(value){
@@ -29,23 +29,25 @@ function handleOptionclick(option_selected){
     
 }
 
-function handleContinentClick(continent){
-    selected_continent = continent
-    let catalogo = mockSearchContinent(continent)
+async function handleContinentClick(continent){
+    selected_continent = continent.trim().toLowerCase()
+    let catalogo = await createContinentData(selected_continent)
     showScreen("continent")
-    renderContinent(selected_continent, catalogo)
+    renderContinent(continent, catalogo)
 }
 
 function handleBackClick(){
     showScreen("main")
 }
 
-function handleDestinationClick(destination){
+async function handleDestinationClick(destination, continent, country){
     selected_destination = destination
-    let catalogo = mockSearchDestination(destination)
-    let destination_id = catalogo[0].id
+    continent = continent.trim().toLowerCase()
+    console.log(country)
+    let catalogo = await createDestinationData(continent, destination, country)
+    catalogo = catalogo[0]
     showScreen("destination")
-    renderDestination(selected_destination, catalogo, destination_id)
+    renderDestination(selected_destination, catalogo)
 }
 
 function handleContinentReturn(continent){

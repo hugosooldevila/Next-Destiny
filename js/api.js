@@ -177,6 +177,138 @@ export function mockSearchContinent(value){
     return res
 }
 
+function adjustContinentData(rawData){
+  const continentData = [];
+  let data = rawData.data
+  data.forEach((country)=>{
+    let city = {
+      cityName:"",
+      flag:"",
+      country:""
+    }
+    city.cityName = country.capital[0]
+    city.flag = country.flag
+    city.country = country.name.common
+    continentData.push(city)
+  });
+  return continentData;
+}
+
+export async function createContinentData(continent){
+  const url = `https://country-facts.p.rapidapi.com/region/${continent}`;
+  const options = {
+    method: 'GET',
+    headers: {
+      'x-rapidapi-key': 'ae9ff7b8e3msh64a49ab0313cf76p15e98bjsn7be67ea929d7',
+      'x-rapidapi-host': 'country-facts.p.rapidapi.com'
+    }
+  };
+
+  try {
+    const response = await fetch(url, options);
+    let result = await response.json();
+    result = adjustContinentData(result);
+    return result;
+  } catch (error) {
+    console.error(error);
+  }
+
+}
+
+function adjustDestinationData(rawData, city, continent, costs){
+  const destinationData = [];
+  let data = rawData.data
+  data.forEach((country)=>{
+    let cityData = {
+      cityName:"",
+      country:"",
+      continent:"",
+      ubi:"",
+      flag:"",
+      description:{
+        title:"",
+        body:""
+      },
+      features: {
+        weather:"",
+        income:"",
+        lifeCosts:"",
+        rent:"",
+        population:"",
+        language:"",
+        divisa:"",
+        security:"",
+        taxes:""
+      }
+    }
+    const salaryNetMonthly = costs["Average Monthly Net Salary (After Tax)"];
+    const rent1BedroomCenter = costs["1 Bedroom Apartment in City Centre"];
+    const cappuccinoPrice = costs["Cappuccino (Regular Size)"];
+
+    if(country.capital[0] == city){
+      let divisaKey = Object.keys(country.currencies)[0];
+      let languageKey = Object.keys(country.languages)[0];
+      cityData.cityName = country.capital[0]
+      cityData.country = country.name.common
+      cityData.continent = continent
+      cityData.ubi = country.latlng
+      cityData.flag = country.flag
+      cityData.features.divisa = country.currencies[divisaKey].name
+      cityData.features.language = country.languages[languageKey]
+      cityData.features.population = country.population
+      cityData.features.rent = rent1BedroomCenter
+      cityData.features.income = salaryNetMonthly
+      cityData.features.lifeCosts = cappuccinoPrice
+      destinationData.push(cityData)
+    }
+  });
+  return destinationData;
+}
+
+function capitalizarPrimeraLetra(str) {
+  if (typeof str !== 'string' || str.length === 0) {
+    return '';
+  }
+  const primeraLetra = str.charAt(0).toUpperCase();
+  const restoDeLaCadena = str.slice(1);
+  return primeraLetra + restoDeLaCadena;
+}
+
+export async function createDestinationData(continent, city, country){
+  const url = `https://country-facts.p.rapidapi.com/region/${continent}`;
+  const options = {
+    method: 'GET',
+    headers: {
+      'x-rapidapi-key': 'ae9ff7b8e3msh64a49ab0313cf76p15e98bjsn7be67ea929d7',
+      'x-rapidapi-host': 'country-facts.p.rapidapi.com'
+    }
+  };
+  
+  country = capitalizarPrimeraLetra(country)
+  console.log(country)
+
+  const url_costs = `https://global-city-cost-api.p.rapidapi.com/get%2Bcities%2Bby%2Bcountry%2Bv2?country=${country}`;
+  const options_costs = {
+    method: 'GET',
+    headers: {
+      'x-rapidapi-key': 'ae9ff7b8e3msh64a49ab0313cf76p15e98bjsn7be67ea929d7',
+      'x-rapidapi-host': 'global-city-cost-api.p.rapidapi.com'
+    }
+  };
+
+  try {
+    const response = await fetch(url_costs, options_costs);
+    const result_costs = await response.json();
+    const response_costs = await fetch(url, options);
+    let  result = await response_costs.json();
+    result = adjustDestinationData(result, city, continent, result_costs);
+    return result;
+  } catch (error) {
+    console.error(error);
+  }
+
+}
+
 export function mockSearchDestination(value){
     let res=[];
     destinations.forEach(dest => {
