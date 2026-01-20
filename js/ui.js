@@ -1,6 +1,6 @@
 /*Creamos todas las variables*/
 
-import { mockSearchDestination } from "./api.js";
+import { mockSearchDestination, travelQuotes } from "./api.js";
 
 /*Header*/
 const logo = document.getElementsByClassName("logo-header");
@@ -123,13 +123,14 @@ function verificationFav(destino){
 }
 
 export function renderDestination(selected_destination, catalogo, destination_id){
+    let sentence = travelQuotes[Math.floor(Math.random() * 20)]
     verificationFav(destination_id)
     destination_ttl.textContent = selected_destination;
     destination_ttl.dataset.id = catalogo.continent;
     destination_hero_continent.textContent = `${catalogo.continent.toUpperCase()} - ${catalogo.country.toUpperCase()}`;
     destination_hero_city.textContent = catalogo.cityName
-    description_ttl.textContent = catalogo.description.title;
-    description_body.textContent = catalogo.description.body;
+    description_ttl.textContent = sentence.author;
+    description_body.textContent = sentence.quote;
     feature_lifecosts.textContent = catalogo.features.lifeCosts;
     feature_payment.textContent = catalogo.features.income;
     feature_rent.textContent = catalogo.features.rent;

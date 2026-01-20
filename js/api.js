@@ -1,3 +1,29 @@
+export const travelQuotes = [
+  { quote: "Travel makes one modest. You see what a tiny place you occupy in the world.", author: "Gustave Flaubert" },
+  { quote: "The world is a book, and those who do not travel read only one page.", author: "Saint Augustine" },
+  { quote: "Not all those who wander are lost.", author: "J.R.R. Tolkien" },
+  { quote: "Travel far enough, you meet yourself.", author: "David Mitchell" },
+  { quote: "Life is either a daring adventure or nothing at all.", author: "Helen Keller" },
+  { quote: "Wherever you go becomes a part of you somehow.", author: "Anita Desai" },
+  { quote: "We travel not to escape life, but for life not to escape us.", author: "Anonymous" },
+  { quote: "Once a year, go someplace you’ve never been before.", author: "Dalai Lama" },
+  { quote: "Travel is the only thing you buy that makes you richer.", author: "Anonymous" },
+  { quote: "The journey of a thousand miles begins with a single step.", author: "Lao Tzu" },
+  { quote: "To travel is to discover that everyone is wrong about other countries.", author: "Aldous Huxley" },
+  { quote: "A journey is best measured in friends, rather than miles.", author: "Tim Cahill" },
+  { quote: "Traveling – it leaves you speechless, then turns you into a storyteller.", author: "Ibn Battuta" },
+  { quote: "The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.", author: "Marcel Proust" },
+  { quote: "It is not down in any map; true places never are.", author: "Herman Melville" },
+  { quote: "To move, to breathe, to fly, to float, to gain all while you give.", author: "Hans Christian Andersen" },
+  { quote: "Travel brings power and love back into your life.", author: "Rumi" },
+  { quote: "The more I traveled the more I realized that fear makes strangers of people who should be friends.", author: "Shirley MacLaine" },
+  { quote: "We wander for distraction, but we travel for fulfillment.", author: "Hilaire Belloc" },
+  { quote: "Take only memories, leave only footprints.", author: "Chief Seattle" }
+];
+
+
+
+
 export const destinations = [
   // ===== EUROPE =====
   {
