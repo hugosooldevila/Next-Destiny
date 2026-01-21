@@ -144,6 +144,91 @@
     box-shadow: 0px 0px 20px black;
 }
 
+.language-box-container{
+    position: relative;
+    align-self: baseline;
+    margin: 15px 15px;
+    margin-top: 30px;
+    width: 10vw;
+    
+    color: black;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: transparent;
+    overflow: visible;
+}
+
+.row-lan{
+    border-radius: 15px;
+    height: 35px;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+}
+
+.lan-logo{
+    flex: 1;
+    background-color: transparent;
+    border: 0;
+    outline: 0;
+    width: 20px;
+}
+
+.results-box-lan{
+    position: absolute;
+    top: calc(35px + 5px); /* 35px = altura de #row, 10px = gap */
+    left: 0;
+    width: 100%;
+    background-color: #000000a7;
+    border: 0.3px rgb(159, 159, 159) solid;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+.results-box-lan.hide{
+    display: none;
+}
+
+.results-list-lan{
+    padding: 5px;
+    width: 95%;
+    cursor: pointer;
+    border: 0.5px rgb(159, 159, 159) solid;
+}
+
+.results-list-lan li{
+    padding: 5px 5px;
+    margin: 5px;
+    list-style: none;
+    border-radius: 5px;
+    color: rgb(159, 159, 159);
+}
+
+.results-list-lan li:hover{
+    transform: scale(1.025);
+    border: 0.5px rgb(159, 159, 159) solid;
+}
+
+.row-lan:hover{
+    transform: scale(1.025);
+    cursor: pointer;
+    border: 0.5px rgb(159, 159, 159) solid;
+}
+
+/*
+<select name="lan" class="language">
+                <option value="EN">EN</option>
+                <option value="NO">NO</option>
+                <option value="ES">ES</option>
+            </select>
+*/
+
+
 /*MAIN*/
 
 #main-main{
@@ -232,7 +317,7 @@
     display: grid;
     grid-template-columns: 6fr 3fr 1fr;
     grid-template-rows: 2fr 3fr 3fr;
-    padding: 10px 10px;
+    background-color: #000000a2;
 }
 
 .favorite-dest-container:hover{
@@ -244,12 +329,15 @@
     grid-column: 1/4;
     grid-row: 1/4;
     z-index: -4;
+    width: 100%;
+    height: 100%;
 }
+
 
 .favorite-continent{
     grid-column: 1/2;
     grid-row: 1/2;
-    padding: 5px 5px;
+    padding: 15px 15px;
     font-size: 25px;
 }
 
@@ -289,15 +377,29 @@
 
 .footer div{
     margin: 10px 10px;
-    margin-top: 20px;
     display: flex;
+    width: 30%;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
+
 .footer div img{
-    width: 50px;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.insta {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.footer div:hover{
+    transform: scale(1.025);
+    cursor: pointer;
 }
 
 
@@ -546,7 +648,7 @@
     grid-row: 2/3;
     padding: 5px 5px;
     justify-self: center;
-    align-self: center;
+    align-self: top;
     font-size: 25px;
 }
 
@@ -554,7 +656,7 @@
     grid-column: 1/2;
     grid-row: 1/2;
     justify-self: center;
-    align-self: center;
+    align-self: end;
     text-align: center;
     padding: 20px 120px;
     font-size: 15px;
@@ -596,6 +698,7 @@
     grid-row: 1/2;
     padding: 5px 5px;
     font-size: 20px;
+    overflow: hidden;
 }
 
 .feature-data{

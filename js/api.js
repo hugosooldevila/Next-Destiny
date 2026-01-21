@@ -21,6 +21,134 @@ export const travelQuotes = [
   { quote: "Take only memories, leave only footprints.", author: "Chief Seattle" }
 ];
 
+export const translations = [
+  {
+    key: "search_placeholder",
+    EN: "Look for your dreamed destination...",
+    ES: "Busca tu destino soñado...",
+    NO: "Søk etter din drømmedestinasjon..."
+  },
+  {
+    key: "language_EN",
+    EN: "English",
+    ES: "Inglés",
+    NO: "Engelsk"
+  },
+  {
+    key: "language_ES",
+    EN: "Spanish",
+    ES: "Español",
+    NO: "Spansk"
+  },
+  {
+    key: "language_NO",
+    EN: "Norwegian",
+    ES: "Noruego",
+    NO: "Norsk"
+  },
+
+  // Continents (h4 dentro de cada box)
+  {
+    key: "continent_EUROPE",
+    EN: "EUROPE",
+    ES: "EUROPA",
+    NO: "EUROPA"
+  },
+  {
+    key: "continent_AFRICA",
+    EN: "AFRICA",
+    ES: "ÁFRICA",
+    NO: "AFRIKA"
+  },
+  {
+    key: "continent_ASIA",
+    EN: "ASIA",
+    ES: "ASIA",
+    NO: "ASIA"
+  },
+  {
+    key: "continent_NORTH_AMERICA",
+    EN: "NORTH-AMERICA",
+    ES: "NORTEAMÉRICA",
+    NO: "NORD-AMERIKA"
+  },
+  {
+    key: "continent_SOUTH_AMERICA",
+    EN: "SOUTH-AMERICA",
+    ES: "SUDAMÉRICA",
+    NO: "SØR-AMERIKA"
+  },
+  {
+    key: "continent_OCEANIA",
+    EN: "OCEANIA",
+    ES: "OCEANÍA",
+    NO: "OSEANIA"
+  },
+
+  // Main favorites title
+  {
+    key: "favorites_title",
+    EN: "YOUR FAVORITES",
+    ES: "TUS FAVORITOS",
+    NO: "DINE FAVORITTER"
+  },
+
+  // Destination features titles (h2)
+  {
+    key: "feature_cappuccino",
+    EN: "Cappuccini Price",
+    ES: "Precio del capuchino",
+    NO: "Cappuccino-pris"
+  },
+  {
+    key: "feature_income",
+    EN: "Avg monthly incomes",
+    ES: "Ingresos mensuales medios",
+    NO: "Gjennomsnittlig månedlig inntekt"
+  },
+  {
+    key: "feature_rent",
+    EN: "Avg monthly rent",
+    ES: "Alquiler mensual medio",
+    NO: "Gjennomsnittlig månedlig leie"
+  },
+  {
+    key: "feature_temperature",
+    EN: "Avg temperature",
+    ES: "Temperatura media",
+    NO: "Gjennomsnittstemperatur"
+  },
+  {
+    key: "feature_language",
+    EN: "Language",
+    ES: "Idioma",
+    NO: "Språk"
+  },
+  {
+    key: "feature_population",
+    EN: "Population",
+    ES: "Población",
+    NO: "Befolkning"
+  },
+  {
+    key: "feature_security",
+    EN: "Life security",
+    ES: "Seguridad",
+    NO: "Sikkerhet"
+  },
+  {
+    key: "feature_taxes",
+    EN: "Avg taxes",
+    ES: "Impuestos medios",
+    NO: "Gjennomsnittlige skatter"
+  },
+  {
+    key: "feature_currency",
+    EN: "Currency",
+    ES: "Divisa",
+    NO: "Valuta"
+  }
+];
 
 
 
@@ -28,16 +156,11 @@ export const destinations = [
   // ===== EUROPE =====
   {
     id: "paris",
-    name: "Paris",
+    cityName: "Paris",
     country: "France",
     continent: "EUROPE",
-    image: "images/destinations/paris.jpg",
-    description: {
-      title: "A cultural and vibrant European capital",
-      body: "Paris offers a balanced lifestyle for remote workers seeking culture, walkable neighborhoods and excellent connectivity. The city combines history, gastronomy and modern coworking spaces."
-    },
     features: {
-      lifeCosts: "€1,600 / month",
+      lifeCosts: "€3.80",
       income: "€2,800 / month",
       rent: "€900 / month",
       weather: "18°C avg",
@@ -45,21 +168,16 @@ export const destinations = [
       population: "2.1M",
       security: "High",
       taxes: "Medium",
-      holidays: "11 national days"
+      divisa: "EUR"
     }
   },
   {
     id: "berlin",
-    name: "Berlin",
+    cityName: "Berlin",
     country: "Germany",
     continent: "EUROPE",
-    image: "images/destinations/berlin.jpg",
-    description: {
-      title: "Creative hub with affordable living",
-      body: "Berlin is known for its creative atmosphere, tech scene and relatively affordable cost of living compared to other European capitals."
-    },
     features: {
-      lifeCosts: "€1,400 / month",
+      lifeCosts: "€3.55",
       income: "€2,600 / month",
       rent: "€750 / month",
       weather: "16°C avg",
@@ -67,23 +185,18 @@ export const destinations = [
       population: "3.6M",
       security: "High",
       taxes: "Medium",
-      holidays: "13 national days"
+      divisa: "EUR"
     }
   },
 
   // ===== AFRICA =====
   {
     id: "cape-town",
-    name: "Cape Town",
+    cityName: "Cape Town",
     country: "South Africa",
     continent: "AFRICA",
-    image: "images/destinations/capetown.jpg",
-    description: {
-      title: "Nature, ocean and remote-friendly lifestyle",
-      body: "Cape Town offers stunning landscapes, affordable living and a growing digital nomad community with good internet infrastructure."
-    },
     features: {
-      lifeCosts: "€1,100 / month",
+      lifeCosts: "R35.00",
       income: "€1,800 / month",
       rent: "€500 / month",
       weather: "20°C avg",
@@ -91,23 +204,18 @@ export const destinations = [
       population: "4.6M",
       security: "Medium",
       taxes: "Low",
-      holidays: "12 national days"
+      divisa: "ZAR"
     }
   },
 
   // ===== ASIA =====
   {
     id: "tokyo",
-    name: "Tokyo",
+    cityName: "Tokyo",
     country: "Japan",
     continent: "ASIA",
-    image: "images/destinations/tokyo.jpg",
-    description: {
-      title: "Ultra-connected city with top-tier infrastructure",
-      body: "Tokyo is a safe, modern city offering unmatched public transport, fast internet and a unique cultural experience."
-    },
     features: {
-      lifeCosts: "€1,700 / month",
+      lifeCosts: "¥450",
       income: "€3,000 / month",
       rent: "€850 / month",
       weather: "17°C avg",
@@ -115,23 +223,18 @@ export const destinations = [
       population: "13.9M",
       security: "Very High",
       taxes: "Medium",
-      holidays: "16 national days"
+      divisa: "JPY"
     }
   },
 
   // ===== NORTH AMERICA =====
   {
     id: "new-york",
-    name: "New York",
+    cityName: "New York",
     country: "USA",
     continent: "NORTH-AMERICA",
-    image: "images/destinations/newyork.jpg",
-    description: {
-      title: "Global city with endless opportunities",
-      body: "New York is ideal for ambitious remote workers seeking networking, culture and top-tier services, though living costs are high."
-    },
     features: {
-      lifeCosts: "€2,500 / month",
+      lifeCosts: "$5.00",
       income: "€4,000 / month",
       rent: "€1,400 / month",
       weather: "15°C avg",
@@ -139,23 +242,18 @@ export const destinations = [
       population: "8.5M",
       security: "Medium",
       taxes: "High",
-      holidays: "10 national days"
+      divisa: "USD"
     }
   },
 
   // ===== SOUTH AMERICA =====
   {
     id: "buenos-aires",
-    name: "Buenos Aires",
+    cityName: "Buenos Aires",
     country: "Argentina",
     continent: "SOUTH-AMERICA",
-    image: "images/destinations/buenosaires.jpg",
-    description: {
-      title: "European-style city with low cost of living",
-      body: "Buenos Aires combines rich culture, affordable prices and a relaxed lifestyle, making it attractive for digital nomads."
-    },
     features: {
-      lifeCosts: "€900 / month",
+      lifeCosts: "$2,200",
       income: "€1,600 / month",
       rent: "€400 / month",
       weather: "19°C avg",
@@ -163,23 +261,18 @@ export const destinations = [
       population: "3M",
       security: "Medium",
       taxes: "Low",
-      holidays: "15 national days"
+      divisa: "ARS"
     }
   },
 
   // ===== OCEANIA =====
   {
     id: "sydney",
-    name: "Sydney",
+    cityName: "Sydney",
     country: "Australia",
     continent: "OCEANIA",
-    image: "images/destinations/sydney.jpg",
-    description: {
-      title: "High quality of life by the ocean",
-      body: "Sydney offers excellent weather, safety and infrastructure, ideal for remote workers who enjoy outdoor living."
-    },
     features: {
-      lifeCosts: "€2,000 / month",
+      lifeCosts: "$4.50",
       income: "€3,500 / month",
       rent: "€1,100 / month",
       weather: "22°C avg",
@@ -187,17 +280,23 @@ export const destinations = [
       population: "5.3M",
       security: "High",
       taxes: "Medium",
-      holidays: "13 national days"
+      divisa: "AUD"
     }
   }
 ];
 
 
+
+
 export function mockSearchContinent(value){
     let res=[];
+    console.log(value)
+    value = value.trim().toUpperCase()
     destinations.forEach(dest => {
         if(value==dest.continent){
-            res.push(dest)
+          console.log(value)
+          console.log(dest.continent)
+          res.push(dest)
         }
     });
     return res
@@ -241,10 +340,10 @@ export async function createContinentData(continent){
 
 }
 
-function adjustDestinationData(rawData, city, continent, costs){
+function adjustDestinationData(rawData, city, continent, /*costs*/){
   const destinationData = [];
   let data = rawData.data
-  data.forEach((country)=>{
+  data.forEach(async (country)=>{
     let cityData = {
       cityName:"",
       country:"",
@@ -267,25 +366,43 @@ function adjustDestinationData(rawData, city, continent, costs){
         taxes:""
       }
     }
-    const salaryNetMonthly = costs["Average Monthly Net Salary (After Tax)"];
+    /*const salaryNetMonthly = costs["Average Monthly Net Salary (After Tax)"];
     const rent1BedroomCenter = costs["1 Bedroom Apartment in City Centre"];
-    const cappuccinoPrice = costs["Cappuccino (Regular Size)"];
+    const cappuccinoPrice = costs["Cappuccino (Regular Size)"];*/
 
     if(country.capital[0] == city){
-      let divisaKey = Object.keys(country.currencies)[0];
-      let languageKey = Object.keys(country.languages)[0];
-      cityData.cityName = country.capital[0]
-      cityData.country = country.name.common
-      cityData.continent = continent
-      cityData.ubi = country.latlng
-      cityData.flag = country.flag
-      cityData.features.divisa = country.currencies[divisaKey].name
-      cityData.features.language = country.languages[languageKey]
-      cityData.features.population = country.population
-      cityData.features.rent = rent1BedroomCenter
-      cityData.features.income = salaryNetMonthly
-      cityData.features.lifeCosts = cappuccinoPrice
-      destinationData.push(cityData)
+
+      const url_w = `https://open-weather13.p.rapidapi.com/fivedaysforcast?latitude=${country.latlng[0]}&longitude=${country.latlng[1]}&lang=EN`;
+      const options_w = {
+        method: 'GET',
+        headers: {
+          'x-rapidapi-key': 'ae9ff7b8e3msh64a49ab0313cf76p15e98bjsn7be67ea929d7',
+          'x-rapidapi-host': 'open-weather13.p.rapidapi.com'
+        }
+      };
+
+      try {
+        const response_w = await fetch(url_w, options_w);
+        const result_w = await response_w.json();
+        const tempC = Math.round(result_w.list[1].main.temp - 273.15);
+        let divisaKey = Object.keys(country.currencies)[0];
+        let languageKey = Object.keys(country.languages)[0];
+        cityData.cityName = country.capital[0]
+        cityData.country = country.name.common
+        cityData.continent = continent
+        cityData.ubi = country.latlng
+        cityData.flag = country.flag
+        cityData.features.divisa = country.currencies[divisaKey].name
+        cityData.features.language = country.languages[languageKey]
+        cityData.features.population = country.population
+        cityData.features.weather = tempC
+        /*cityData.features.rent = rent1BedroomCenter
+        cityData.features.income = salaryNetMonthly
+        cityData.features.lifeCosts = cappuccinoPrice*/
+        destinationData.push(cityData)
+      } catch (error) {
+        console.error(error);
+      }
     }
   });
   return destinationData;
@@ -313,21 +430,23 @@ export async function createDestinationData(continent, city, country){
   country = capitalizarPrimeraLetra(country)
   console.log(country)
 
-  const url_costs = `https://global-city-cost-api.p.rapidapi.com/get%2Bcities%2Bby%2Bcountry%2Bv2?country=${country}`;
+  /*const url_costs = `https://global-city-cost-api.p.rapidapi.com/get%2Bcities%2Bby%2Bcountry%2Bv2?country=${country}`;
   const options_costs = {
     method: 'GET',
     headers: {
       'x-rapidapi-key': 'ae9ff7b8e3msh64a49ab0313cf76p15e98bjsn7be67ea929d7',
       'x-rapidapi-host': 'global-city-cost-api.p.rapidapi.com'
     }
-  };
+  };*/
+
 
   try {
-    const response = await fetch(url_costs, options_costs);
-    const result_costs = await response.json();
+    /*const response = await fetch(url_costs, options_costs);
+    const result_costs = await response.json();*/
     const response_costs = await fetch(url, options);
     let  result = await response_costs.json();
-    result = adjustDestinationData(result, city, continent, result_costs);
+    result = adjustDestinationData(result, city, continent/*, result_costs*/);
+    console.log(result)
     return result;
   } catch (error) {
     console.error(error);
@@ -337,8 +456,9 @@ export async function createDestinationData(continent, city, country){
 
 export function mockSearchDestination(value){
     let res=[];
+    console.log(value)
     destinations.forEach(dest => {
-        if(value==dest.name || value==dest.id){
+        if(value==dest.cityName || value==dest.id){
             res.push(dest)
         }
     });
@@ -348,7 +468,7 @@ export function mockSearchDestination(value){
 export function mockTextSearch(value){
   let res = [];
   destinations.forEach((busqueda) => {
-    let nameBusqueda = busqueda.name
+    let nameBusqueda = busqueda.cityName
     let nameBusqueda_clean = nameBusqueda.trim().toLowerCase()
     if(nameBusqueda_clean.startsWith(value)){
       res.push(nameBusqueda);

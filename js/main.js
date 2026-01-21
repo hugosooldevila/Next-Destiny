@@ -1,4 +1,4 @@
-import {initUI, initSearch, showScreen, renderRes, renderContinent, renderDestination, renderFavorites} from './ui.js';
+import {initUI, initSearch, showScreen, changeLanguage, renderLanguageOptions, renderRes, renderContinent, renderDestination, renderFavorites} from './ui.js';
 import { createContinentData, createDestinationData, mockSearchContinent, mockSearchDestination, mockTextSearch } from './api.js';
 
 
@@ -29,9 +29,10 @@ function handleOptionclick(option_selected){
     
 }
 
-async function handleContinentClick(continent){
+function handleContinentClick(continent){
     selected_continent = continent.trim().toLowerCase()
-    let catalogo = await createContinentData(selected_continent)
+    /*let catalogo = await createContinentData(selected_continent)*/
+    let catalogo = mockSearchContinent(selected_continent)
     showScreen("continent")
     renderContinent(continent, catalogo)
 }
@@ -40,14 +41,15 @@ function handleBackClick(){
     showScreen("main")
 }
 
-async function handleDestinationClick(destination, continent, country){
+function handleDestinationClick(destination, continent, country){
     selected_destination = destination
     continent = continent.trim().toLowerCase()
-    console.log(country)
-    let catalogo = await createDestinationData(continent, destination, country)
+    let destination_id = destination.trim().toLowerCase()
+    /*let catalogo = await createDestinationData(continent, destination, country)*/
+    let catalogo = mockSearchDestination(selected_destination)
     catalogo = catalogo[0]
     showScreen("destination")
-    renderDestination(selected_destination, catalogo)
+    renderDestination(selected_destination, catalogo, destination_id)
 }
 
 function handleContinentReturn(continent){
@@ -57,18 +59,31 @@ function handleContinentReturn(continent){
 }
 
 function handleFavoritesClick(data_to_add){
+    console.log(data_to_add)
     let catalogo = mockSearchDestination(data_to_add);
+    console.log(catalogo)
     catalogo = catalogo[0].id
     renderFavorites(catalogo);
 }
 
 function handleFavoritesCardClick(destination_data){
     let catalogo = mockSearchDestination(destination_data);
+    catalogo = catalogo[0]
     showScreen("destination")
     renderDestination(destination_data, catalogo)
 }
 
+function handleLanguageClick(){
+    renderLanguageOptions()
+}
+
+function handleLanguageChange(lan){
+    changeLanguage(lan);
+}
+
 initUI({
+    onLanguageClick: handleLanguageClick,
+    onLanguageChange: handleLanguageChange,
     onOptionClick: handleOptionclick,
     onContinentClick: handleContinentClick,
     onReturnClick: handleBackClick,
@@ -82,3 +97,5 @@ initSearch(handleSearch)
 
 
 showScreen("main")
+
+/*Te has quedado arreglando el programa para funcionar con mock */

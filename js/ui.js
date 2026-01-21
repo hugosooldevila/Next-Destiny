@@ -1,12 +1,53 @@
 /*Creamos todas las variables*/
 
-import { mockSearchDestination, travelQuotes } from "./api.js";
+import { mockSearchDestination, travelQuotes, translations } from "./api.js";
 
 /*Header*/
 const logo = document.getElementsByClassName("logo-header");
 const btn_search = document.getElementById("btn-search");
 const txt_search = document.getElementById("txt-search");
-const slc_lang = document.getElementsByClassName("language");
+const slc_lang = document.querySelectorAll(".language");
+const lan_btn = document.querySelectorAll(".row-lan");
+const results_lan = document.querySelectorAll(".results-box-lan");
+const en_btn = document.querySelectorAll(".EN");
+const es_btn = document.querySelectorAll(".ES");
+const no_btn = document.querySelectorAll(".NO");
+
+/*TRADUCCIONES*/
+
+// ===== MAIN SCREEN =====
+const txtSearch = document.getElementById("txt-search");
+const ttlBest = document.getElementById("ttl-best");
+
+// Continents (MAIN screen)
+const continentTitles = document.querySelectorAll("#main-screen .continent-ttl");
+
+// ===== CONTINENT SCREEN =====
+const continentTtl = document.getElementById("continent-ttl");
+
+// ===== DESTINATION SCREEN =====
+const destinationTtl = document.getElementById("destination-ttl");
+
+// Feature titles (Destination screen)
+const lifecostsTtl = document.getElementById("lifecosts-ttl");
+const paymentTtl = document.getElementById("payment-ttl");
+const rentTtl = document.getElementById("rent-ttl");
+const weatherTtl = document.getElementById("weather-ttl");
+const languageTtl = document.getElementById("language-ttl");
+const populationTtl = document.getElementById("population-ttl");
+const securityTtl = document.getElementById("security-ttl");
+const taxesTtl = document.getElementById("taxes-ttl");
+const holidaysTtl = document.getElementById("holidays-ttl");
+
+// ===== LANGUAGE DROPDOWN (3 screens) =====
+const rowLanButtons = document.querySelectorAll(".row-lan");
+const lanResultsBoxes = document.querySelectorAll(".results-box-lan");
+const lanLists = document.querySelectorAll(".results-list-lan");
+
+// Dentro del desplegable: opciones (EN / ES / NO)
+const lanOptionEN = document.querySelectorAll(".results-list-lan .EN");
+const lanOptionES = document.querySelectorAll(".results-list-lan .ES");
+const lanOptionNO = document.querySelectorAll(".results-list-lan .NO");
 
 /*Main Screen*/
 const main_screen = document.getElementById("main-screen");
@@ -65,6 +106,56 @@ export function renderRes(respuesta){
     }
 }
 
+export function renderLanguageOptions(){
+    results_lan.forEach((opt)=>{
+        opt.classList.toggle("hide")
+    })
+}
+
+
+export function changeLanguage(lan){
+    console.log(lan)
+    results_lan.forEach((opt)=>{
+        opt.classList.add("hide")
+    })
+    console.log("Idioma seleccionado:", lan);
+
+    function t(key) {
+        const item = translations.find(obj => obj.key === key);
+        if (!item) return "";
+        return item[lan];
+    }
+
+    txtSearch.placeholder = t("search_placeholder");
+    ttlBest.textContent = t("favorites_title");
+
+    continentTitles.forEach((el) => {
+        const id = el.textContent.trim(); 
+
+        if (id === "EUROPE") el.textContent = t("continent_EUROPE");
+        if (id === "AFRICA") el.textContent = t("continent_AFRICA");
+        if (id === "ASIA") el.textContent = t("continent_ASIA");
+        if (id === "NORTH-AMERICA") el.textContent = t("continent_NORTH_AMERICA");
+        if (id === "SOUTH-AMERICA") el.textContent = t("continent_SOUTH_AMERICA");
+        if (id === "OCEANIA") el.textContent = t("continent_OCEANIA");
+    });
+
+    lifecostsTtl.textContent = t("feature_cappuccino");
+    paymentTtl.textContent = t("feature_income");
+    rentTtl.textContent = t("feature_rent");
+    weatherTtl.textContent = t("feature_temperature");
+    languageTtl.textContent = t("feature_language");
+    populationTtl.textContent = t("feature_population");
+    securityTtl.textContent = t("feature_security");
+    taxesTtl.textContent = t("feature_taxes");
+    holidaysTtl.textContent = t("feature_currency");
+
+    lanOptionEN.forEach(el => el.textContent = t("language_EN"));
+    lanOptionES.forEach(el => el.textContent = t("language_ES"));
+    lanOptionNO.forEach(el => el.textContent = t("language_NO"));
+
+}
+
 export function initSearch(handleSearch){
     txt_search.addEventListener("input", (ev)=>{
         handleSearch(ev.target.value)
@@ -90,7 +181,6 @@ export function showScreen(newScreen){
 export function renderContinent(selected_continent, catalogo){
     destination_container.innerHTML=""
     continent_ttl.textContent = selected_continent;
-    console.log(catalogo)
     catalogo.forEach(destination => {
         let dest_box_container = document.createElement("div")
         dest_box_container.id = destination.cityName;
@@ -100,7 +190,7 @@ export function renderContinent(selected_continent, catalogo){
         dest_box_container.dataset.name = destination.cityName; /*Madrid*/
         let dest_img = document.createElement("img")
         dest_img.classList.add("city-img");
-        dest_img.src = destination.flag;
+        dest_img.src = "images/DESTINATION/HERO.jpg";
         let dest_name = document.createElement("h4");
         dest_name.classList.add("city-ttl")
         dest_name.textContent = destination.cityName;
@@ -112,6 +202,8 @@ export function renderContinent(selected_continent, catalogo){
 
 function verificationFav(destino){
     let index = favorites_list.indexOf(destino)
+    console.log("esta es la lista de favoritos: ", favorites_list)
+    console.log("y esto el id del que acabas de pulsar: ", destino)
 
     if(index == -1){
         destination_btn_fav.classList.remove("hide")
@@ -123,11 +215,11 @@ function verificationFav(destino){
 }
 
 export function renderDestination(selected_destination, catalogo, destination_id){
-    let sentence = travelQuotes[Math.floor(Math.random() * 20)]
+    let sentence = travelQuotes[Math.floor(Math.random() * travelQuotes.length)];
     verificationFav(destination_id)
     destination_ttl.textContent = selected_destination;
     destination_ttl.dataset.id = catalogo.continent;
-    destination_hero_continent.textContent = `${catalogo.continent.toUpperCase()} - ${catalogo.country.toUpperCase()}`;
+    destination_hero_continent.textContent = `${catalogo.continent} - ${catalogo.country}`;
     destination_hero_city.textContent = catalogo.cityName
     description_ttl.textContent = sentence.author;
     description_body.textContent = sentence.quote;
@@ -144,6 +236,7 @@ export function renderDestination(selected_destination, catalogo, destination_id
 
 function updateFavorites(favorites_list){
     best_box_container.innerHTML="";
+    console.log(favorites_list)
 
     favorites_list.forEach(favoriteId => {
         let favorite = mockSearchDestination(favoriteId)
@@ -152,12 +245,13 @@ function updateFavorites(favorites_list){
         favorite_dest_container.classList.add("favorite-dest-container")
         favorite_dest_container.id = favorite.name;
         favorite_dest_container.dataset.id = favorite.id;
-        favorite_dest_container.dataset.name = favorite.name;
+        favorite_dest_container.dataset.name = favorite.cityName;
         let favorite_img = document.createElement("img");
         favorite_img.classList.add("favorite-img");
+        favorite_img.src = "images/DESTINATION/HERO.jpg"
         let favorite_city = document.createElement("h4");
         favorite_city.classList.add("favorite-city");
-        favorite_city.textContent = favorite.name;
+        favorite_city.textContent = favorite.cityName;
         let favorite_continent = document.createElement("h3");
         favorite_continent.classList.add("favorite-continent");
         favorite_continent.textContent = `${favorite.continent} - ${favorite.country}`;
@@ -189,7 +283,29 @@ export function renderFavorites(destino_to_add){
 }
 
 
-export function initUI({onOptionClick, onContinentClick, onReturnClick, onDestinationClick, onContinentReturnClick, onFavoritesClick, onFavoritesRemoveClick, onFavoritesCardClick}){
+export function initUI({onLanguageChange, onLanguageClick, onOptionClick, onContinentClick, onReturnClick, onDestinationClick, onContinentReturnClick, onFavoritesClick, onFavoritesRemoveClick, onFavoritesCardClick}){
+    console.log(lan_btn)
+    lan_btn.forEach((btn)=>{
+        btn.addEventListener("click", ()=>{
+            onLanguageClick()
+        })
+    })
+
+    results_lan.forEach((btn)=>{
+        btn.addEventListener("click",(ev)=>{
+            console.log(ev.target.classList)
+            if(ev.target.classList.contains("ES")){
+            onLanguageChange("ES")
+            }
+            if(ev.target.classList.contains("EN")){
+                onLanguageChange("EN")
+            }
+            if(ev.target.classList.contains("NO")){
+                onLanguageChange("NO")
+            }
+        })
+    })
+    
     results_list.addEventListener("click", (ev) => {
         const li = ev.target.closest("li");
         if (!li) return;
@@ -206,10 +322,10 @@ export function initUI({onOptionClick, onContinentClick, onReturnClick, onDestin
         onContinentClick("ASIA")
     })
     north_america_opt.addEventListener("click", ()=>{
-        onContinentClick("AMERICA")
+        onContinentClick("NORTH-AMERICA")
     })
     south_america_opt.addEventListener("click", ()=>{
-        onContinentClick("AMERICA")
+        onContinentClick("SOUTH-AMERICA")
     })
     oceania_opt.addEventListener("click", ()=>{
         onContinentClick("OCEANIA")
